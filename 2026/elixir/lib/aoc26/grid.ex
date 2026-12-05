@@ -104,19 +104,9 @@ defmodule Aoc26.Grid do
   end
 
   defimpl Enumerable do
-    defguardp is_x(grid, x) when is_struct(grid, @for) and x in 0..(grid.width - 1)//1
-    defguardp is_y(grid, y) when is_struct(grid, @for) and y in 0..(grid.height - 1)//1
-    defguardp is_coord(grid, coord) when is_x(grid, elem(coord, 0)) and is_y(grid, elem(coord, 1))
-
     def count(%@for{} = grid), do: map_size(grid.data)
-
-    def member?(%@for{} = grid, coord) when is_coord(grid, coord),
-      do: is_map_key(grid.data, coord)
-
-    def member?(grid, coord), do: @for.handle_bad_coord(grid, coord)
-
+    def member?(%@for{} = grid, coord), do: {:ok, is_map_key(grid.data, coord)}
     def reduce(%@for{} = grid, acc, reducer), do: Enumerable.reduce(grid.data, acc, reducer)
-
     def slice(%@for{} = grid), do: Enumerable.slice(grid.data)
   end
 end
