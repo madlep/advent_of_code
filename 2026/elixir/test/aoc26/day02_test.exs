@@ -14,9 +14,11 @@ defmodule Aoc26.Day02Test do
   end
 
   describe "part 2" do
-    @tag skip: "pending"
-    test "part 2", ctx do
-      assert Day02.part2(ctx.example) == -67
+    test "part 2" do
+      assert Day02.part2("rybryb") == 32
+      assert Day02.part2("vrvbvg") == 33
+      assert Day02.part2("groovyyoyo") == 55
+      assert Day02.part2("roygbvroygbvroygbv") == 103
     end
   end
 end
