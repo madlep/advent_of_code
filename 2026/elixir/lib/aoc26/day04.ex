@@ -27,19 +27,13 @@ defmodule Aoc26.Day04 do
   @cs ~w(r o y g b v)
 
   defp cycle?([c | rest], barcode, cycle_len, path) when c in @cs do
-    if candidate?(barcode, path, cycle_len) do
+    candidate?(barcode, path, cycle_len) &&
       cycle?(rest, barcode, cycle_len, path ++ [c])
-    else
-      false
-    end
   end
 
   defp cycle?(["?" | rest], barcode, cycle_len, path) do
-    if candidate?(barcode, path, cycle_len) do
+    candidate?(barcode, path, cycle_len) &&
       Enum.any?(@cs, &cycle?(rest, barcode, cycle_len, path ++ [&1]))
-    else
-      false
-    end
   end
 
   defp cycle?([], barcode, _cycle_len, path) do
