@@ -4,23 +4,19 @@ defmodule Aoc26.Day04Test do
   alias Aoc26.Day04
   doctest Day04
 
-  setup do
-    example =
-      """
-      rgbrgbrgbr
-      ?rv
-      o??v???y
-      ??bg?v??
-      ??b?????
-      ???
-      """
-
-    {:ok, example: example}
-  end
-
   describe "part 1" do
-    test "part 1", ctx do
-      assert Day04.part1(ctx.example) == 16
+    test "part1/1" do
+      barcode =
+        """
+        rgbrgbrgbr
+        ?rv
+        o??v???y
+        ??bg?v??
+        ??b?????
+        ???
+        """
+
+      assert Day04.part1(barcode) == 16
     end
   end
 
@@ -39,9 +35,25 @@ defmodule Aoc26.Day04Test do
   end
 
   describe "part 2" do
-    @tag skip: "pending"
-    test "part 2", ctx do
-      assert Day04.part2(ctx.example) == -67
+    test "part2/1" do
+      barcode = """
+      rro??
+      ?g
+      ?g???
+      ??r?????
+      ??g?
+      ??
+      yy?v?o
+      ???v
+      b?g??
+      ?y??v?or
+      ????r?o
+      ??
+      ?????
+      ?r??v?r
+      """
+
+      assert Day04.part2(barcode) == 16
     end
   end
 end
