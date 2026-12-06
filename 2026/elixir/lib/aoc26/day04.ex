@@ -12,14 +12,12 @@ defmodule Aoc26.Day04 do
     -1
   end
 
-  @cs ~w(r o y g b v)
-
   def cycle_length(barcode) do
     1..length(barcode)
     |> Enum.find(fn len ->
       barcode
       |> Enum.take(len)
-      |> expand_illegible()
+      |> expand([], [])
       |> Enum.any?(fn cycle ->
         barcode
         |> Enum.zip_with(Stream.cycle(cycle), &(&1 == "?" || &1 == &2))
@@ -28,25 +26,9 @@ defmodule Aoc26.Day04 do
     end)
   end
 
-  defp expand_illegible(barcode) do
-    barcode
-    |> expand()
-    |> collapse([], [])
-  end
+  @cs ~w(r o y g b v)
 
-  defp expand([]), do: %{}
-  defp expand([c | rest]) when c in @cs, do: %{c => expand(rest)}
-
-  defp expand(["?" | rest]) do
-    children = expand(rest)
-    Map.new(@cs, &{&1, children})
-  end
-
-  defp collapse(expanded, path, acc) when map_size(expanded) == 0, do: [Enum.reverse(path) | acc]
-
-  defp collapse(expanded, path, acc) do
-    Enum.reduce(expanded, acc, fn {c, children}, acc ->
-      collapse(children, [c | path], acc)
-    end)
-  end
+  defp expand([], path, acc), do: [Enum.reverse(path) | acc]
+  defp expand([c | rest], path, acc) when c in @cs, do: expand(rest, [c | path], acc)
+  defp expand(["?" | rest], path, acc), do: Enum.reduce(@cs, acc, &expand(rest, [&1 | path], &2))
 end
